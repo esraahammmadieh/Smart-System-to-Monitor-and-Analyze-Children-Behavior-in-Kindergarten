@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kidyzer - معاً نرعى مستقبلهم بخطى ذكية</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Cairo", "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      }
+      body {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: #333;
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+        transition: all 0.3s ease;
+      }
+      .logo-container {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        z-index: 10;
+      }
+      .logo-container img {
+        width: 70px;
+        height: 70px;
+        border-radius: 50%;
+        border: 2px solid #ffffff;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+        object-fit: contain;
+        background-color: white;
+        padding: 4px;
+        animation: float 3s ease-in-out infinite;
+      }
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-5px);
+        }
+      }
+      .logo-text {
+        color: white;
+        font-size: 32px;
+        font-weight: bold;
+        text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        letter-spacing: -0.5px;
+      }
+      .back-btn {
+        position: absolute;
+        top: 20px;
+        left: 20px;
+        background-color: rgba(255, 255, 255, 0.2);
+        color: white;
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        cursor: pointer;
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+        z-index: 10;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        display: none;
+      }
+      .back-btn:hover {
+        background-color: rgba(255, 255, 255, 0.3);
+        transform: scale(1.1) translateY(-2px);
+        box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
+      }
+      .back-btn::before {
+        content: "←";
+        font-size: 24px;
+        font-weight: bold;
+      }
+      .container,
+      .dashboard-container,
+      .gallery-container {
+        background-color: rgba(255, 255, 255, 0.95);
+        padding: 60px 50px;
+        border-radius: 25px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+        width: 100%;
+        max-width: 700px;
+        text-align: center;
+        margin-top: 50px;
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+      }
+      h1 {
+        color: #4a6fa5;
+        margin-bottom: 40px;
+        font-weight: 700;
+        font-size: 36px;
+        text-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+      }
+      .upload-area {
+        border: 3px dashed #4a6fa5;
+        border-radius: 18px;
+        padding: 60px 30px;
+        margin-bottom: 40px;
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        cursor: pointer;
+        background-color: rgba(74, 111, 165, 0.05);
+        border-color: rgba(74, 111, 165, 0.3);
+      }
+      .upload-area:hover {
+        border-color: #4a6fa5;
+        background-color: rgba(74, 111, 165, 0.1);
+        transform: translateY(-3px);
+        box-shadow: 0 10px 30px rgba(74, 111, 165, 0.15);
+      }
+      .upload-area p {
+        color: #555;
+        margin-bottom: 20px;
+        font-size: 20px;
+        font-weight: 600;
+      }
+      input[type="file"] {
+        display: none;
+      }
+      .file-label {
+        background-color: #4a6fa5;
+        color: white;
+        padding: 16px 35px;
+        border-radius: 12px;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        font-weight: 600;
+        font-size: 18px;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        box-shadow: 0 8px 20px rgba(74, 111, 165, 0.3);
+        gap: 10px;
+      }
+      .file-label:hover {
+        background-color: #3a5a8c;
+        transform: translateY(-3px);
+        box-shadow: 0 12px 30px rgba(74, 111, 165, 0.4);
+        scale: 1.05;
+      }
+      .file-label::before {
+        content: "📁";
+        font-size: 20px;
+      }
+      .next-btn {
+        background: linear-gradient(45deg, #4a6fa5, #3a5a8c);
+        color: white;
+        border: none;
+        padding: 16px 40px;
+        border-radius: 12px;
+        font-size: 18px;
+        cursor: pointer;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        text-decoration: none;
+        display: inline-block;
+        font-weight: 600;
+        box-shadow: 0 8px 20px rgba(74, 111, 165, 0.3);
+        min-width: 180px;
+      }
+      .next-btn:hover {
+        background: linear-gradient(45deg, #3a5a8c, #2a4a7c);
+        transform: translateY(-3px);
+        box-shadow: 0 12px 30px rgba(74, 111, 165, 0.4);
+        scale: 1.03;
+      }
+      .loading-message {
+        margin-top: 25px;
+        font-size: 18px;
+        color: #4a6fa5;
+        display: none;
+        font-weight: 600;
+      }
+      /* Progress Bar Styles */
+      .progress-container {
+        width: 100%;
+        max-width: 500px;
+        margin: 25px auto;
+        background-color: #f0f0f0;
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        display: none;
+      }
+      .progress-bar {
+        height: 12px;
+        background: linear-gradient(90deg, #4a6fa5, #3a5a8c);
+        width: 0%;
+        border-radius: 10px;
+        transition: width 0.3s ease;
+        box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
+      }
+      .progress-text {
+        margin-top: 10px;
+        color: #4a6fa5;
+        font-size: 16px;
+        font-weight: 600;
+        display: none;
+      }
+      /* Hide upload area when progress is active */
+      .upload-area.active-progress {
+        display: none;
+      }
+      .dashboard-container h1 {
+        color: #4a6fa5;
+        margin-bottom: 35px;
+        font-weight: 700;
+        font-size: 38px;
+      }
+
+      /* Gallery Styles */
+      .gallery-images {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        gap: 15px;
+        margin-top: 20px;
+        margin-bottom: 20px;
+        max-height: 60vh;
+        overflow-y: auto;
+        padding: 10px;
+      }
+
+      .gallery-item {
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        transition: all 0.3s ease;
+        height: 150px;
+        position: relative;
+        cursor: pointer;
+      }
+
+      .gallery-item:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+      }
+
+      .gallery-item img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        opacity: 0.7;
+      }
+
+      .image-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        background-color: rgba(74, 111, 165, 0.8);
+        color: white;
+        font-weight: bold;
+        text-align: center;
+        padding: 10px;
+      }
+
+      .image-icon {
+        font-size: 30px;
+        margin-bottom: 5px;
+      }
+
+      .image-index {
+        font-size: 16px;
+        margin-top: 5px;
+      }
+
+      .gallery-empty {
+        color: #666;
+        font-size: 18px;
+        margin: 30px 0;
+        font-style: italic;
+      }
+
+      .loading-gallery {
+        color: #4a6fa5;
+        font-size: 18px;
+        margin: 20px 0;
+        font-weight: 600;
+      }
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  </head>
+  <body>
+    <div class="logo-container">
+      <img
+        src="https://i.postimg.cc/CM8vy6yc/logoimage-removebg-preview.png"
+        alt="Kidyzer Logo"
+      />
+      <div class="logo-text">Kidyzer</div>
+    </div>
+    <button id="back-btn" class="back-btn" onclick="goToUploadPage()"></button>
+
+    <div id="upload-page" class="container">
+      <h1>معًا نرعى مستقبلهم بخطى ذكية</h1>
+      <div class="upload-area" id="upload-area">
+        <p>اختر ملف فيديو للرفع</p>
+        <label for="video-upload" class="file-label">اختر ملف فيديو</label>
+        <input type="file" id="video-upload" accept="video/*" />
+      </div>
+      <button id="upload-btn" class="next-btn">تحليل الفيديو</button>
+      <p id="loading-text" class="loading-message">
+        جاري تحليل الفيديو، يرجى الانتظار...
+      </p>
+      <div class="progress-container" id="progress-container">
+        <div class="progress-bar" id="progress-bar"></div>
+      </div>
+      <p id="progress-text" class="progress-text">
+        تم التحميل: <span id="progress-percentage">0%</span>
+      </p>
+    </div>
+
+    <div id="dashboard-page" class="dashboard-container" style="display: none">
+      <h1>نتائج التحليل</h1>
+      <canvas
+        id="interactionsChart"
+        width="400"
+        height="250"
+        style="margin-top: 20px"
+      ></canvas>
+
+      <button id="gallery-btn" class="next-btn" style="margin: 25px 15px">
+        استعراض الصور
+      </button>
+
+      <button
+        onclick="location.reload()"
+        class="next-btn"
+        style="margin-top: 15px"
+      >
+        رفع فيديو جديد
+      </button>
+    </div>
+
+    <div id="gallery-page" class="gallery-container" style="display: none">
+      <h1>الصور الإيجابية</h1>
+      <p id="loading-gallery" class="loading-gallery">
+        جاري تحميل الصور، يرجى الانتظار...
+      </p>
+      <div id="framesContainer" class="gallery-images"></div>
+      <p id="no-frames-message" class="gallery-empty" style="display: none">
+        لا يوجد فريمات إيجابية لعرضها.
+      </p>
+      <button id="back-to-dashboard" class="next-btn" style="margin-top: 15px">
+        العودة إلى التحليل
+      </button>
+    </div>
+
+    <script>
+      const backendURL = "http://127.0.0.1:8000"; // FastAPI backend
+      const colabBaseURL = "https://e4192953a31c.ngrok-free.app"; // ngrok URL for Colab
+      let chart = null;
+
+      document
+        .getElementById("upload-btn")
+        .addEventListener("click", uploadVideo);
+      document
+        .getElementById("gallery-btn")
+        .addEventListener("click", showGallery);
+      document
+        .getElementById("back-to-dashboard")
+        .addEventListener("click", backToDashboard);
+
+      async function uploadVideo() {
+        const videoInput = document.getElementById("video-upload");
+        const videoFile = videoInput.files[0];
+        const uploadButton = document.getElementById("upload-btn");
+        const loadingText = document.getElementById("loading-text");
+        const progressContainer = document.getElementById("progress-container");
+        const progressBar = document.getElementById("progress-bar");
+        const progressText = document.getElementById("progress-text");
+        const progressPercentage = document.getElementById(
+          "progress-percentage"
+        );
+        const uploadArea = document.getElementById("upload-area");
+
+        if (!videoFile) {
+          alert("الرجاء اختيار ملف فيديو أولاً!");
+          return;
+        }
+
+        uploadButton.disabled = true;
+        uploadButton.textContent = "جاري الرفع...";
+        loadingText.style.display = "block";
+        progressContainer.style.display = "block";
+        progressText.style.display = "block";
+        // Hide the upload area when progress starts
+        uploadArea.style.display = "none";
+
+        // Simulate progress for better UX (since fetch doesn't provide built-in progress)
+        let progress = 0;
+        const interval = setInterval(() => {
+          progress += 5;
+          if (progress > 95) {
+            clearInterval(interval);
+            return;
+          }
+          progressBar.style.width = progress + "%";
+          progressPercentage.textContent = progress + "%";
+        }, 200);
+
+        const formData = new FormData();
+        formData.append("video_file", videoFile);
+
+        try {
+          const response = await fetch(`${backendURL}/upload_video/`, {
+            method: "POST",
+            body: formData,
+          });
+
+          // Clear the interval when response is received
+          clearInterval(interval);
+
+          if (!response.ok) {
+            const errorData = await response.json();
+            throw new Error(
+              `خطأ في الخادم: ${errorData.detail || response.statusText}`
+            );
+          }
+
+          const result = await response.json();
+          const report = result.analysis_results.report;
+
+          // Complete progress
+          progressBar.style.width = "100%";
+          progressPercentage.textContent = "100%";
+
+          // استخراج بيانات التفاعل حسب النوع من التقرير
+          const interactionCounts = report.interactions_count_per_type || {};
+          const labels = Object.keys(interactionCounts);
+          const data = Object.values(interactionCounts);
+
+          // رسم مخطط الأعمدة باستخدام Chart.js
+          const ctx = document
+            .getElementById("interactionsChart")
+            .getContext("2d");
+          chart = new Chart(ctx, {
+            type: "bar",
+            data: {
+              labels: labels,
+              datasets: [
+                {
+                  label: "عدد التفاعلات حسب النوع",
+                  data,
+                  backgroundColor: ["#667eea", "#764ba2", "#4a6fa5", "#3a5a8c"],
+                  borderRadius: 10,
+                },
+              ],
+            },
+            options: {
+              responsive: true,
+              plugins: {
+                legend: { display: false },
+                title: {
+                  display: true,
+                  text: "تحليل التفاعلات حسب النوع",
+                },
+              },
+              scales: {
+                y: {
+                  beginAtZero: true,
+                  ticks: {
+                    stepSize: 1,
+                  },
+                },
+              },
+            },
+          });
+
+          document.getElementById("upload-page").style.display = "none";
+          document.getElementById("dashboard-page").style.display = "block";
+          document.getElementById("back-btn").style.display = "flex";
+        } catch (error) {
+          clearInterval(interval);
+          progressBar.style.width = "100%";
+          progressPercentage.textContent = "100%";
+          setTimeout(() => {
+            alert("فشل في معالجة الفيديو: " + error.message);
+            uploadButton.disabled = false;
+            uploadButton.textContent = "تحليل الفيديو";
+            loadingText.style.display = "none";
+            progressContainer.style.display = "none";
+            progressText.style.display = "none";
+            // Show the upload area again if there's an error
+            uploadArea.style.display = "block";
+          }, 500);
+        }
+      }
+
+      function showGallery() {
+        document.getElementById("dashboard-page").style.display = "none";
+        document.getElementById("gallery-page").style.display = "block";
+
+        // Clear previous content
+        document.getElementById("framesContainer").innerHTML = "";
+        document.getElementById("loading-gallery").style.display = "block";
+
+        loadFrames();
+      }
+
+      function backToDashboard() {
+        document.getElementById("gallery-page").style.display = "none";
+        document.getElementById("dashboard-page").style.display = "block";
+      }
+
+      function goToUploadPage() {
+        document.getElementById("dashboard-page").style.display = "none";
+        document.getElementById("gallery-page").style.display = "none"; // Ensure gallery page is hidden
+        document.getElementById("upload-page").style.display = "block";
+        document.getElementById("back-btn").style.display = "none";
+        document.getElementById("video-upload").value = "";
+        document.getElementById("upload-btn").disabled = false;
+        document.getElementById("upload-btn").textContent = "تحليل الفيديو";
+        document.getElementById("loading-text").style.display = "none";
+        document.getElementById("progress-container").style.display = "none";
+        document.getElementById("progress-text").style.display = "none";
+        document.getElementById("progress-bar").style.width = "0%";
+        document.getElementById("progress-percentage").textContent = "0%";
+        // Make sure upload area is visible when returning
+        document.getElementById("upload-area").style.display = "block";
+        // Hide no frames message when returning to upload page
+        document.getElementById("no-frames-message").style.display = "none";
+
+        // Cleanup
+        if (chart) {
+          chart.destroy();
+          chart = null;
+        }
+      }
+
+      async function loadFrames() {
+        const input = document.getElementById("video-upload");
+        const file = input.files[0];
+        const framesContainer = document.getElementById("framesContainer");
+        const loadingGallery = document.getElementById("loading-gallery");
+        const noFramesMessage = document.getElementById("no-frames-message");
+
+        // إخفاء رسالة "لا يوجد فريمات" في البداية
+        noFramesMessage.style.display = "none";
+        loadingGallery.style.display = "block"; // إظهار رسالة التحميل
+
+        if (!file) {
+          alert("الرجاء اختيار ملف فيديو أولاً!");
+          loadingGallery.style.display = "none"; // إخفاء التحميل إذا لم يتم اختيار ملف
+          return;
+        }
+
+        const formData = new FormData();
+        formData.append("video_file", file);
+
+        try {
+          const response = await fetch(`${backendURL}/upload_video/`, {
+            method: "POST",
+            body: formData,
+          });
+
+          if (!response.ok) {
+            const errorData = await response.json();
+            throw new Error(errorData.detail || "فشل في الرفع");
+          }
+
+          const result = await response.json();
+          const frames = result.analysis_results.frames; // تأكد أن المسار صحيح هنا
+
+          framesContainer.innerHTML = ""; // مسح المحتوى القديم
+
+          if (frames && frames.length > 0) {
+            frames.forEach((frameFilename, index) => {
+              const imgContainer = document.createElement("div");
+              imgContainer.className = "gallery-item";
+
+              const img = document.createElement("img");
+              img.src = `${colabBaseURL}/output_frames_detected/${frameFilename}`;
+              img.alt = frameFilename;
+
+              const overlay = document.createElement("div");
+              overlay.className = "image-overlay";
+
+              const icon = document.createElement("div");
+              icon.className = "image-icon";
+              icon.innerHTML = "🖼️";
+
+              const indexText = document.createElement("div");
+              indexText.className = "image-index";
+              indexText.textContent = `صورة ${index + 1}`;
+
+              overlay.appendChild(icon);
+              overlay.appendChild(indexText);
+              imgContainer.appendChild(img);
+              imgContainer.appendChild(overlay);
+
+              imgContainer.addEventListener("click", function () {
+                window.open(img.src, "_blank");
+              });
+
+              framesContainer.appendChild(imgContainer);
+            });
+            noFramesMessage.style.display = "none"; // إخفاء الرسالة إذا كانت هناك فريمات
+          } else {
+            // إذا لم تكن هناك فريمات
+            noFramesMessage.style.display = "block"; // إظهار رسالة "لا يوجد فريمات"
+          }
+
+          loadingGallery.style.display = "none"; // إخفاء رسالة التحميل بعد الانتهاء
+        } catch (error) {
+          console.error("Error uploading video or loading frames:", error);
+          loadingGallery.style.display = "none"; // إخفاء التحميل عند الخطأ
+          framesContainer.innerHTML = ""; // مسح أي محتوى سابق
+          noFramesMessage.style.display = "block"; // إظهار رسالة عدم وجود فريمات عند الخطأ
+          // يمكنك أيضًا عرض رسالة خطأ أكثر تحديدًا للمستخدم إذا أردت
+          // framesContainer.innerHTML = "<p style='color: red;'>فشل في تحميل الصور.</p>";
+        }
+      }
+    </script>
+  </body>
+</html>
