@@ -22,7 +22,7 @@ Copy the resulting URL; you will need it in the next step.
 
 Open main.py and interface/script.js.
 
-Replace the placeholder URL with the URL generated from Cell 4:
+Replace the placeholder URL with the URL generated from Cell 3:
 
 main.py
 
